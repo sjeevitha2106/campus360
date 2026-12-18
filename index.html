@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMPUS360 | Student Success Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #202943;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #17233f;
+    color: white;
+    position: fixed;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #8d9cff;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 11px;
+    color: #b9c5df;
+    margin-bottom: 35px;
+}
+
+.menu-title {
+    color: #8292b2;
+    font-size: 11px;
+    margin: 22px 10px 10px;
+    text-transform: uppercase;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #d8e0f0;
+    text-align: left;
+    border-radius: 9px;
+    cursor: pointer;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #34476d;
+    color: white;
+}
+
+main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar p {
+    color: #78839b;
+    font-size: 14px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #526be8, #8868db);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #e5e9ff;
+}
+
+.section-title {
+    margin: 28px 0 16px;
+    font-size: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #1a28500a;
+}
+
+.card .emoji {
+    font-size: 27px;
+}
+
+.card h3 {
+    margin: 12px 0 7px;
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #78839b;
+    line-height: 1.5;
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 9px 14px;
+    background: #edf0ff;
+    color: #526be8;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #526be8;
+    color: white;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.activity {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.activity p {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+    color: #58647c;
+}
+
+@media(max-width: 950px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">CAMPUS360.</div>
+    <div class="tagline">YOUR COMPLETE STUDENT SUCCESS PLATFORM</div>
+
+    <div class="menu">
+        <div class="menu-title">Main Menu</div>
+        <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+        <button onclick="showPage('papers',this)">📚 Question Papers</button>
+        <button onclick="showPage('solver',this)">🤖 AI Paper Solver</button>
+        <button onclick="showPage('planner',this)">📅 Smart Study Planner</button>
+
+        <div class="menu-title">Skill Development</div>
+        <button onclick="showPage('aptitude',this)">🧠 Aptitude Training</button>
+        <button onclick="showPage('placement',this)">💼 Placement Preparation</button>
+        <button onclick="showPage('courses',this)">🎓 Free Courses</button>
+
+        <div class="menu-title">My Resources</div>
+        <button onclick="showPage('notes',this)">📝 My Notes</button>
+        <button onclick="showPage('opportunities',this)">🚀 Opportunities</button>
+    </div>
+</aside>
+
+<main>
+    <div class="topbar">
+        <div>
+            <h2>Student Dashboard</h2>
+            <p>Your academic and career journey starts here.</p>
+        </div>
+        <div class="profile">👤 Student</div>
+    </div>
+
+    <section id="dashboard" class="content-section active">
+        <div class="welcome">
+            <h1>Welcome to CAMPUS360! 👋</h1>
+            <p>Learn smarter. Prepare better. Build your future.</p>
+        </div>
+
+        <h2 class="section-title">Your Student Hub</h2>
+
+        <div class="cards">
+            <div class="card">
+                <div class="emoji">📚</div>
+                <h3>Question Papers</h3>
+                <p>Access previous year question papers.</p>
+                <button onclick="showPage('papers')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🤖</div>
+                <h3>AI Paper Solver</h3>
+                <p>Understand questions with simple explanations.</p>
+                <button onclick="showPage('solver')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📅</div>
+                <h3>Study Planner</h3>
+                <p>Organize your examination preparation.</p>
+                <button onclick="showPage('planner')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🧠</div>
+                <h3>Aptitude Training</h3>
+                <p>Improve your reasoning and problem-solving skills.</p>
+                <button onclick="showPage('aptitude')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">💼</div>
+                <h3>Placement Centre</h3>
+                <p>Prepare for technical and HR interviews.</p>
+                <button onclick="showPage('placement')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎓</div>
+                <h3>Free Courses</h3>
+                <p>Discover courses and learning resources.</p>
+                <button onclick="showPage('courses')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📝</div>
+                <h3>My Notes</h3>
+                <p>Keep your academic resources organized.</p>
+                <button onclick="showPage('notes')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🚀</div>
+                <h3>Opportunities</h3>
+                <p>Discover internships and hackathons.</p>
+                <button onclick="showPage('opportunities')">Explore →</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Your Daily Motivation</h2>
+        <div class="activity">
+            <p>✨ Small progress every day leads to big achievements.</p>
+            <p>🎯 Set your goals and work towards your dream career.</p>
+            <p>🌱 Keep learning. Keep growing.</p>
+        </div>
+    </section>
+
+    <section id="papers" class="content-section">
+        <h2>📚 Previous Year Question Papers</h2>
+        <div class="activity">
+            Select your college, department, semester and subject to find papers.
+        </div>
+    </section>
+
+    <section id="solver" class="content-section">
+        <h2>🤖 AI Question Paper Solver</h2>
+        <div class="activity">
+            Upload a question paper to get started.
+        </div>
+    </section>
+
+    <section id="planner" class="content-section">
+        <h2>📅 Smart Study Planner</h2>
+        <div class="activity">
+            Plan your study sessions and track your preparation.
+        </div>
+    </section>
+
+    <section id="aptitude" class="content-section">
+        <h2>🧠 Aptitude Training Centre</h2>
+        <div class="activity">
+            Practice quantitative aptitude, reasoning and verbal ability.
+        </div>
+    </section>
+
+    <section id="placement" class="content-section">
+        <h2>💼 Placement Preparation</h2>
+        <div class="activity">
+            Prepare for interviews and improve your career skills.
+        </div>
+    </section>
+
+    <section id="courses" class="content-section">
+        <h2>🎓 Free Learning Hub</h2>
+        <div class="activity">
+            Discover free courses in programming, AI, cybersecurity and more.
+        </div>
+    </section>
+
+    <section id="notes" class="content-section">
+        <h2>📝 Personal Notes Library</h2>
+        <div class="activity">
+            Organize your notes and academic PDFs.
+        </div>
+    </section>
+
+    <section id="opportunities" class="content-section">
+        <h2>🚀 Opportunities Hub</h2>
+        <div class="activity">
+            Explore internships, scholarships and hackathons.
+        </div>
+    </section>
+</main>
+
+<script>
+function showPage(page, button) {
+    document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.menu button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        document.querySelectorAll('.menu button').forEach(btn => {
+            if (btn.getAttribute('onclick').includes("'" + page + "'")) {
+                btn.classList.add('active');
+            }
+        });
+    }
+}
+</script>
+
+</body>
+</html>
